@@ -1,5 +1,9 @@
 import {
+  afterNextRender,
+  afterRender,
   Component,
+  contentChild,
+  ContentChild,
   ElementRef,
   HostBinding,
   inject,
@@ -24,9 +28,23 @@ export class ControlComponent {
 
   label = input.required<string>();
   private el = inject(ElementRef);
+  // @ContentChild('input') private control?: ElementRef<
+  //   HTMLInputElement | HTMLTextAreaElement
+  // >;
 
+  constructor() {
+    afterRender(() => {
+      console.log('after render')
+    })
+    afterNextRender(() => {
+      console.log('after next render')
+    })
+  }
+
+  private control = contentChild<HTMLInputElement | HTMLTextAreaElement>('input')
   onClick() {
     console.log('Clicked');
     console.log(this.el);
+    console.log(this.control);
   }
 }
